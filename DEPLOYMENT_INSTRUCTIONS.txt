@@ -1,0 +1,39 @@
+# Uniswap-like DEX Deployment Instructions
+
+## Project Structure
+- Token.sol: ERC-20 token implementation
+- Factory.sol: Creates exchange pairs
+- Exchange.sol: Core AMM logic with constant product formula
+- Router.sol: User interface for interacting with the DEX
+- Deploy.sol: Deployment script
+
+## Deployment Steps
+
+1. Deploy Factory contract:
+   - Constructor parameter: feeToSetter (address of the owner)
+
+2. Deploy WETH token (or use existing one):
+   - This is needed for ETH-based swaps
+
+3. Deploy Router contract:
+   - Constructor parameters: factory address, WETH address
+
+4. Create token pairs using Factory.createPair():
+   - Call with two token addresses to create a new pair
+
+5. Add liquidity to pairs:
+   - Use Router.addLiquidity() function
+
+6. Swap tokens:
+   - Use Router.swapExactTokensForTokens() or similar functions
+
+## Key Features Implemented
+- Automated Market Maker (AMM) with x*y=k formula
+- Liquidity provision and removal
+- Token swapping with fees
+- Price calculation functions
+- Support for multiple token pairs
+- Security features (access control, deadline checks)
+
+## Required Dependencies
+- @openzeppelin/contracts (for ERC20, SafeERC20, Ownable)
